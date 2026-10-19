@@ -2,8 +2,14 @@
 dotfiles.root = "~/code/dotfiles"
 dotfiles.default_mode = "symlink"
 
+# Shared across Omarchy and macOS. Anything Omarchy manages itself on Linux
+# (~/.bashrc, ~/.gitconfig, tmux/ghostty/alacritty config) lives in
+# mise.macos.toml instead, so it never fights Omarchy's own files.
 [dotfiles]
 "~/.config/nvim" = "config/nvim"
 "~/.config/herdr/config.toml" = "config/herdr/config.toml"
-"~/.bashrc" = { source = "bash/bashrc.tmpl", mode = "template" }
 "~/.aliases" = "bash/aliases"
+"~/.vimrc" = "vimrc"
+"~/.gitmessage" = "gitmessage"
+"~/.git_template" = "git_template"
+"~/.gemrc" = "gemrc"

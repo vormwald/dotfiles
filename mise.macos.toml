@@ -1,8 +1,15 @@
 # Loaded automatically only on macOS (mise's platform-specific env config,
 # see https://mise.jdx.dev/configuration/environments.html#platform-environments).
 # Requires `MISE_AUTO_ENV=true` or `-E macos` until mise 2027.6.0, when
-# auto_env becomes the default. Omarchy owns package management on Linux
-# (pacman/AUR), so this file intentionally has no Linux equivalent.
+# auto_env becomes the default. Omarchy owns package management and these
+# configs on Linux, so this file intentionally has no Linux equivalent.
+[dotfiles]
+"~/.gitconfig" = "gitconfig"
+"~/.tmux.conf" = "tmux.conf"
+"~/.tmux.mac.conf" = "tmux.mac.conf"
+"~/.config/ghostty/config" = "config/ghostty/config"
+"~/.config/alacritty/alacritty.yml" = "config/alacritty/alacritty.yml"
+
 [bootstrap.packages]
 "brew:bat" = "latest"
 "brew:fzf" = "latest"

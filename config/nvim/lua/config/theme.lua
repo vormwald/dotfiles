@@ -1,7 +1,7 @@
 local M = {}
 
 local uv = vim.uv or vim.loop
-local omarchy_theme = vim.fn.expand('~/.config/omarchy/current/theme/neovim.lua')
+local omarchy_theme = vim.fn.expand('~/.local/state/omarchy/current/theme/neovim.lua')
 local fallback_theme = vim.fn.stdpath('config') .. '/lua/config/theme_fallback.lua'
 
 local catppuccin_options = {
@@ -21,6 +21,22 @@ local function theme_path()
   end
 
   return fallback_theme
+end
+
+local function theme_background()
+  local colors_toml = vim.fn.fnamemodify(omarchy_theme, ':h') .. '/colors.toml'
+  if vim.fn.filereadable(colors_toml) ~= 1 then
+    return nil
+  end
+
+  for _, line in ipairs(vim.fn.readfile(colors_toml)) do
+    local mode = line:match('^mode%s*=%s*"(%a+)"')
+    if mode then
+      return mode
+    end
+  end
+
+  return nil
 end
 
 function M.current()
@@ -58,6 +74,11 @@ local function configure_theme(theme)
     require('catppuccin').setup(options)
   elseif theme.plugin_spec and theme.plugin_spec.config then
     theme.plugin_spec.config()
+  elseif theme.plugin_spec and theme.plugin_spec.opts then
+    local ok, mod = pcall(require, theme.plugin)
+    if ok and mod.setup then
+      mod.setup(theme.plugin_spec.opts)
+    end
   end
 end
 
@@ -72,6 +93,11 @@ function M.apply()
   if not loaded then
     vim.notify('Theme plugin is not installed: ' .. theme.plugin, vim.log.levels.WARN)
     return
+  end
+
+  local background = theme_background()
+  if background == 'light' or background == 'dark' then
+    vim.o.background = background
   end
 
   local configured, err = pcall(configure_theme, theme)

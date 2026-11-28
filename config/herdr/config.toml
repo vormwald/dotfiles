@@ -20,11 +20,22 @@ name = "terminal"
 
 # Override individual color tokens on top of the base theme.
 # Accepts: hex (#rrggbb), named colors, rgb(r,g,b), or panel_bg = "reset"
-# [theme.custom]
-# panel_bg = "reset"
-# accent = "#f5c2e7"
-# red = "#ff6188"
-# green = "#a6e3a1"
+# 90s hacker / green-phosphor CRT
+[theme.custom]
+panel_bg = "#000000"
+sidebar_bg = "#000800"
+active_row_bg = "#003300"
+selection_bg = "#005f00"
+accent = "#33ff33"
+text = "#33ff33"
+green = "#33ff33"
+blue = "#00cc66"
+cyan = "#66ff99"
+yellow = "#ccff00"
+red = "#ff3333"
+magenta = "#99ff66"
+surface0 = "#002200"
+overlay0 = "#1f7a1f"
 
 [terminal]
 # Executable used for new interactive panes.
@@ -203,7 +214,7 @@ prompt_new_tab_name = false
 # pane_gaps = true
 
 # Show detected/reported agent labels in split pane borders when no manual pane name is set.
-# show_agent_labels_on_pane_borders = false
+show_agent_labels_on_pane_borders = true
 
 # Hide the tab row when a workspace has exactly one tab.
 # New tabs can still be created with the configured keybinding.
@@ -236,7 +247,7 @@ prompt_new_tab_name = false
 
 # Accent color for highlights, borders, and navigation UI.
 # Accepts: hex (#89b4fa), named colors (cyan, blue, magenta), or rgb(r,g,b)
-# accent = "cyan"
+accent = "#33ff33"
 
 # Background notification popup delivery
 [ui.toast]

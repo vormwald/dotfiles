@@ -1,3 +1,4 @@
+require("config.remote_clipboard").setup()
 -- Set options (vim.opt.{option} = {value})
 local opt = vim.opt
 

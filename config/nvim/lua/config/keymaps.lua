@@ -98,10 +98,6 @@ keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 -- Open a terminal at the bottom of the screen with a fixed height.
 keymap.set({ 'n', 't' }, '<leader>ot', ToggleTerminal, { desc = 't[o]ggle [t]erminal' })
 
--- Theme switching
-keymap.set('n', '<leader>wtt', ':colorscheme tokyonight<CR>', { desc = '[W]orkspace [T]heme [T]okyonight' })
-keymap.set('n', '<leader>wtc', ':colorscheme catppuccin<CR>', { desc = '[W]orkspace [T]heme [C]atppuccin' })
-
 -- Toggle Zen Mode (NoNeckPain)
 keymap.set('n', '<leader>oz', ':NoNeckPain<CR>', { desc = '[O]pen [Z]en Mode' })
 

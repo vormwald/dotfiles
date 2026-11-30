@@ -1,6 +1,22 @@
 # Mike's dotfiles
 
-Configuration files managed by [mise](https://mise.jdx.dev/dotfiles.html).
+Configuration files managed by [mise](https://mise.jdx.dev/dotfiles.html), for
+macOS and [Omarchy](https://omarchy.org) (Linux).
+
+## How it's organized
+
+- `mise.toml`: dotfiles and setup shared by every machine.
+- `mise.macos.toml` and `mise.linux.toml`: per-OS additions. `.miserc.toml`
+  turns on mise's `auto_env`, so only the current OS's file loads.
+- Shells: each OS uses its native one. macOS gets zsh (`zshrc`). Omarchy gets
+  bash (`bashrc`), layered on Omarchy's own bash defaults. Both share `aliases`.
+- Packages: Homebrew (`Brewfile`) is macOS-only. Omarchy manages its own
+  packages with pacman/AUR and already ships most of what's in the Brewfile.
+- Editors: Neovim is the default (`$EDITOR` and Git's editor). The classic
+  `vimrc` is still linked for plain Vim.
+- Theming: on Omarchy, Neovim (`config/nvim/lua/config/theme.lua`) and Ghostty
+  follow the current Omarchy theme and update live when it changes. On macOS,
+  with no Omarchy theme present, both use Tomorrow Night (tairiki in Neovim).
 
 ## Set up a machine
 
@@ -10,20 +26,8 @@ On macOS, install [Homebrew](https://brew.sh), then install mise and Git:
 brew install mise git
 ```
 
-On Linux ([Omarchy](https://omarchy.org)), Git and mise are already installed;
-install the system packages you need from `Brewfile` with pacman/AUR. The
-Homebrew task runs only on macOS.
-
-Each OS uses its native shell: zsh on macOS (`zshrc`, linked by
-`mise.macos.toml`) and bash on Omarchy (`bashrc`, linked by `mise.linux.toml`,
-on top of Omarchy's own bash defaults). `.miserc.toml` turns on mise's
-`auto_env` so the right platform file loads. Both shells share `aliases`.
-On Omarchy, move the stock `~/.bashrc` aside before the first apply.
-
-Theming: on Omarchy, Neovim (`config/nvim/lua/config/theme.lua`) and Ghostty
-follow the current Omarchy theme and update live when it changes. On macOS,
-with no Omarchy theme present, both fall back to Tomorrow Night (tairiki in
-Neovim).
+On Omarchy, Git and mise are already installed. Move the stock `~/.bashrc`
+and `~/.config/ghostty/config` aside first; the repo versions replace them.
 
 Clone the repository, trust its configuration, and preview the links:
 
@@ -34,8 +38,9 @@ mise trust
 mise dot apply --dry-run
 ```
 
-Install packages, clone minpac and zsh plugins, link the dotfiles, and install
-the tools declared in `config/mise/config.toml`:
+Run setup. On macOS this also installs the Brewfile. Everywhere, it clones
+minpac (and the zsh plugins on macOS), links the dotfiles, and installs the
+tools declared in `config/mise/config.toml`:
 
 ```sh
 mise run setup
@@ -43,50 +48,25 @@ mise run setup
 
 If an existing file conflicts, compare it with the repository version and
 move it to a backup before retrying. Avoid `--force` unless you intend to
-replace the conflicting files. Existing links to this checkout can stay.
+replace the conflicting files.
 
 Start a new shell session after setup. For the Vim configuration, open Vim
 and run `:PackUpdate` to install its plugins.
 
-## Migrate an existing checkout
-
-From this repository, preview and apply the mappings:
-
-```sh
-mise trust
-mise dot apply --dry-run
-mise dot apply
-mise dot status
-```
-
-The mappings reuse rcm's file links and link files individually inside
-configuration directories. Other files in those directories stay in place.
-The global mise config is now stored at `config/mise/config.toml`; compare
-any existing `~/.config/mise/config.toml` before replacing it with a link.
-
-After verifying the links, you can uninstall rcm:
-
-```sh
-brew uninstall rcm
-brew untap thoughtbot/formulae
-```
-
-Skip the untap command if you use other formulae from that tap.
-
 ## Update the configuration
 
 Edit the source files in this repository. Linked files take effect as soon
-as their application reloads them. After adding mappings to `mise.toml`, run:
+as their application reloads them. After adding mappings to a `mise*.toml`, run:
 
 ```sh
 mise -C ~/.dotfiles dot apply --dry-run
 mise -C ~/.dotfiles dot apply
 ```
 
-Run `mise -C ~/.dotfiles run brew` after changing `Brewfile`.
+On macOS, run `mise -C ~/.dotfiles run brew` after changing `Brewfile`.
 Run `mise install` after changing tool versions in `config/mise/config.toml`.
 Use `mise use -g TOOL@VERSION` to update a global tool through its linked config.
 
-Keep machine-specific shell and Git settings in `~/.zshrc.local` (macOS),
-`~/.bashrc.local` (Omarchy), and `~/.gitconfig.local`. Put machine-specific mise settings in
+Keep machine-specific settings out of the repo, in `~/.zshrc.local` (macOS),
+`~/.bashrc.local` (Omarchy), `~/.gitconfig.local`, and
 `~/.config/mise/config.local.toml`.

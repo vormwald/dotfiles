@@ -1,5 +1,8 @@
-# PATH: personal bins first, then system/Homebrew (set in ~/.zprofile).
-export PATH=~/bin:~/.bin:/usr/local/bin:/usr/local/sbin:$PATH
+# Homebrew (macOS). Machine-specific setup belongs in ~/.zshrc.local.
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# PATH: personal bins ahead of Homebrew/system.
+export PATH=~/bin:~/.bin:$PATH
 [[ -d "$HOME/.local/bin" ]] && PATH="$HOME/.local/bin:$PATH"
 # Homebrew postgresql@17 is keg-only; expose psql/pg_dump for Rails structure.sql.
 [[ -d /opt/homebrew/opt/postgresql@17/bin ]] && PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"

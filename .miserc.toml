@@ -1,0 +1,3 @@
+# Load mise.macos.toml / mise.linux.toml for the current OS.
+# (Default from mise 2027.6.0; set explicitly until then.)
+auto_env = true

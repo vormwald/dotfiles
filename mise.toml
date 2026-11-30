@@ -1,0 +1,30 @@
+min_version = "2026.9.13"
+
+# Link directory contents individually to preserve application-created files.
+# Shell config is per-OS: zsh on macOS (mise.macos.toml), bash on Omarchy (mise.linux.toml).
+[dotfiles]
+"~/.aliases" = { source = "aliases" }
+"~/.gemrc" = { source = "gemrc" }
+"~/.gitconfig" = { source = "gitconfig" }
+"~/.gitmessage" = { source = "gitmessage" }
+"~/.rspec" = { source = "rspec" }
+"~/.vimrc" = { source = "vimrc" }
+"~/.config/herdr" = { source = "config/herdr", mode = "symlink-each" }
+"~/.config/ghostty" = { source = "config/ghostty", mode = "symlink-each" }
+"~/.config/ghostty/working-directory.conf" = { source = "templates/ghostty/working-directory.conf", mode = "template" }
+"~/.config/mise/config.toml" = { source = "config/mise/config.toml" }
+"~/.config/starship.toml" = { source = "config/starship.toml" }
+"~/.config/nvim/init.lua" = { source = "config/nvim/init.lua" }
+"~/.config/nvim/stylua.toml" = { source = "config/nvim/stylua.toml" }
+"~/.config/nvim/lua" = { source = "config/nvim/lua", mode = "symlink-each", exclude = [".DS_Store"] }
+
+[bootstrap.repos]
+"~/.vim/pack/minpac/opt/minpac" = { url = "https://github.com/k-takata/minpac.git" }
+
+[tasks.setup]
+description = "Clone repos, link dotfiles, and install mise tools"
+run = [
+  "mise bootstrap repos apply",
+  "mise dot apply",
+  "mise install",
+]

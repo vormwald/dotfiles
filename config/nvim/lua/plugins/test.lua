@@ -15,7 +15,7 @@ return {
         file = '--format progress',
         suite = '--fail-fast',
       }
-    end
+    end,
   },
 
   {

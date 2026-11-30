@@ -73,6 +73,12 @@ next_tab = "prefix+L"
 
 split_vertical = "prefix+|"
 split_horizontal = "prefix+minus"
+
+# Pane focus: keep prefix+h/j/k/l and add direct ctrl+alt chords.
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 # Prefix-mode actions
 # help = "prefix+?"
 # settings = "prefix+s"

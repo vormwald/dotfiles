@@ -1,0 +1,22 @@
+# macOS only (loaded via auto_env, see .miserc.toml): zsh is the shell here.
+[dotfiles]
+"~/.zshrc" = { source = "zshrc" }
+
+[bootstrap.repos]
+"~/.local/share/zsh/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
+"~/.local/share/zsh/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+
+# Homebrew is macOS-only; Omarchy manages packages with pacman/AUR.
+[tasks.brew]
+description = "Install Homebrew packages from Brewfile"
+run = 'brew bundle --file "{{ config_root }}/Brewfile"'
+
+# Replaces the cross-platform setup task in mise.toml, adding the brew step.
+[tasks.setup]
+description = "Install Homebrew packages, clone repos, link dotfiles, and install mise tools"
+run = [
+  "mise run brew",
+  "mise bootstrap repos apply",
+  "mise dot apply",
+  "mise install",
+]

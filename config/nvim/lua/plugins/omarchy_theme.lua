@@ -5,6 +5,7 @@ return {
   { 'bjarneo/hackerman.nvim', lazy = true, dependencies = { 'bjarneo/aether.nvim' } },
   { 'bjarneo/vantablack.nvim', lazy = true },
   { 'bjarneo/white.nvim', lazy = true },
+  { 'ficcdaf/ashen.nvim', lazy = true },
   { 'catppuccin/nvim', name = 'catppuccin', lazy = true },
   { 'neanias/everforest-nvim', lazy = true },
   { 'kepano/flexoki-neovim', lazy = true },

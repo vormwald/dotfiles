@@ -21,5 +21,7 @@ quick-terminal-screen = mouse
 config-file = ?"~/.config/ghostty/working-directory.conf"
 
 # On Omarchy, follow the current Omarchy theme (overrides `theme` above).
-# The `?` makes it optional, so macOS ignores the missing file.
+# The `?` makes them optional, so macOS ignores the missing files. Newer Omarchy
+# keeps the current theme in ~/.local/state; older releases used ~/.config.
 config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"
+config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"

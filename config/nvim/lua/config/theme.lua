@@ -1,8 +1,13 @@
 local M = {}
 
 local uv = vim.uv or vim.loop
-local omarchy_theme = vim.fn.expand '~/.config/omarchy/current/theme/neovim.lua'
 local fallback_theme = vim.fn.stdpath 'config' .. '/lua/config/theme_fallback.lua'
+
+-- Newer Omarchy keeps the current theme in ~/.local/state; older releases used ~/.config.
+local omarchy_theme = vim.fn.expand '~/.local/state/omarchy/current/theme/neovim.lua'
+if vim.fn.isdirectory(vim.fn.fnamemodify(omarchy_theme, ':h:h')) ~= 1 then
+  omarchy_theme = vim.fn.expand '~/.config/omarchy/current/theme/neovim.lua'
+end
 
 local function theme_path()
   if vim.fn.filereadable(omarchy_theme) == 1 then
@@ -10,6 +15,21 @@ local function theme_path()
   end
 
   return fallback_theme
+end
+
+-- Omarchy's colors.toml says whether the theme is light or dark.
+local function theme_background()
+  local colors_toml = vim.fn.fnamemodify(omarchy_theme, ':h') .. '/colors.toml'
+  if vim.fn.filereadable(colors_toml) ~= 1 then
+    return nil
+  end
+
+  for _, line in ipairs(vim.fn.readfile(colors_toml)) do
+    local mode = line:match '^mode%s*=%s*"(%a+)"'
+    if mode then
+      return mode
+    end
+  end
 end
 
 function M.current()
@@ -67,6 +87,11 @@ function M.apply()
   if not loaded then
     vim.notify('Theme plugin is not installed: ' .. theme.plugin, vim.log.levels.WARN)
     return
+  end
+
+  local background = theme_background()
+  if background == 'light' or background == 'dark' then
+    vim.o.background = background
   end
 
   local configured, err = pcall(configure_theme, theme)

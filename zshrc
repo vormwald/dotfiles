@@ -1,6 +1,11 @@
 # PATH: personal bins first, then system/Homebrew (set in ~/.zprofile).
 export PATH=~/bin:~/.bin:/usr/local/bin:/usr/local/sbin:$PATH
 [[ -d "$HOME/.local/bin" ]] && PATH="$HOME/.local/bin:$PATH"
+# Homebrew postgresql@17 is keg-only; expose psql/pg_dump for Rails structure.sql.
+[[ -d /opt/homebrew/opt/postgresql@17/bin ]] && PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
+
+# Install Homebrew cask apps into ~/Applications instead of /Applications.
+[[ "$OSTYPE" == darwin* ]] && export HOMEBREW_CASK_OPTS="--appdir=$HOME/Applications"
 
 # History shared across terminal sessions.
 HISTFILE="$HOME/.zsh_history"

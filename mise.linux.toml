@@ -1,0 +1,5 @@
+# Linux/Omarchy only (loaded via auto_env, see .miserc.toml): bash is the shell here.
+# Omarchy's own ~/.bashrc just sources its defaults, which bashrc does too,
+# so move it aside before the first `mise dot apply`.
+[dotfiles]
+"~/.bashrc" = { source = "bashrc" }

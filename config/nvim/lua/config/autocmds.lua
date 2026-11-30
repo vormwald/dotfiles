@@ -61,6 +61,19 @@ vim.api.nvim_create_autocmd('VimEnter', {
   end,
 })
 
+-- Herdr app (cmd-e): with `tree = "nvim"`, herdr-nvim opens :Lexplore on start.
+-- Neuter that so nvim just opens in the pane's cwd.
+if vim.env.HERDR_NVIM_HOST == 'app' then
+  vim.api.nvim_create_autocmd('VimEnter', {
+    callback = function()
+      local ok, app = pcall(require, 'herdr-nvim.app')
+      if ok then
+        app.explore_on_ui = function() return 1 end
+      end
+    end,
+  })
+end
+
 -- Enable 'wrap' for markdown files
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",

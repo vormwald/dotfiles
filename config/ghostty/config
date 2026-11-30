@@ -1,4 +1,4 @@
-theme=dark:Catppuccin Macchiato,light:Catppuccin Latte
+theme=dark:Tomorrow Night,light:Tomorrow
 font-family=Cascadia Mono PL
 # font-family = CaskaydiaCove Nerd Font
 # not found in ghostty +list-themes
@@ -16,3 +16,10 @@ quick-terminal-animation-duration = 0
 quick-terminal-size = 50%,500px
 quick-terminal-screen = mouse
 
+# Start in ~/Work/code, else ~/code, else ~. Ghostty can't check whether a path
+# exists, so mise renders this file at apply time (templates/ghostty/).
+config-file = ?"~/.config/ghostty/working-directory.conf"
+
+# On Omarchy, follow the current Omarchy theme (overrides `theme` above).
+# The `?` makes it optional, so macOS ignores the missing file.
+config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"

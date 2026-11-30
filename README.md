@@ -10,9 +10,20 @@ On macOS, install [Homebrew](https://brew.sh), then install mise and Git:
 brew install mise git
 ```
 
-On Linux, install Git, [mise](https://mise.jdx.dev/installing-mise.html)
-2026.9.13 or newer, Zsh, and the system packages you need from `Brewfile`.
-The Homebrew task runs only on macOS.
+On Linux ([Omarchy](https://omarchy.org)), Git and mise are already installed;
+install the system packages you need from `Brewfile` with pacman/AUR. The
+Homebrew task runs only on macOS.
+
+Each OS uses its native shell: zsh on macOS (`zshrc`, linked by
+`mise.macos.toml`) and bash on Omarchy (`bashrc`, linked by `mise.linux.toml`,
+on top of Omarchy's own bash defaults). `.miserc.toml` turns on mise's
+`auto_env` so the right platform file loads. Both shells share `aliases`.
+On Omarchy, move the stock `~/.bashrc` aside before the first apply.
+
+Theming: on Omarchy, Neovim (`config/nvim/lua/config/theme.lua`) and Ghostty
+follow the current Omarchy theme and update live when it changes. On macOS,
+with no Omarchy theme present, both fall back to Tomorrow Night (tairiki in
+Neovim).
 
 Clone the repository, trust its configuration, and preview the links:
 
@@ -34,7 +45,7 @@ If an existing file conflicts, compare it with the repository version and
 move it to a backup before retrying. Avoid `--force` unless you intend to
 replace the conflicting files. Existing links to this checkout can stay.
 
-Start a new Zsh session after setup. For the Vim configuration, open Vim
+Start a new shell session after setup. For the Vim configuration, open Vim
 and run `:PackUpdate` to install its plugins.
 
 ## Migrate an existing checkout
@@ -76,6 +87,6 @@ Run `mise -C ~/.dotfiles run brew` after changing `Brewfile`.
 Run `mise install` after changing tool versions in `config/mise/config.toml`.
 Use `mise use -g TOOL@VERSION` to update a global tool through its linked config.
 
-Keep machine-specific shell and Git settings in `~/.zshrc.local` and
-`~/.gitconfig.local`. Put machine-specific mise settings in
+Keep machine-specific shell and Git settings in `~/.zshrc.local` (macOS),
+`~/.bashrc.local` (Omarchy), and `~/.gitconfig.local`. Put machine-specific mise settings in
 `~/.config/mise/config.local.toml`.

@@ -1,5 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 add_newline = true
+command_timeout = 1000
 format = """$directory$git_branch$git_status$nodejs$python$ruby$rust$golang$cmd_duration$line_break$character"""
 
 [directory]

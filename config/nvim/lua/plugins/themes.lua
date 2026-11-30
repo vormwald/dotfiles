@@ -1,55 +1,16 @@
 return {
-  { -- Tokyonight theme
-    'folke/tokyonight.nvim',
-    lazy = false,
-    priority = 1000,
+  { -- Tomorrow Night: the macOS fallback theme (see config/theme_fallback.lua).
+    -- Loaded on demand by config.theme; Omarchy machines use the Omarchy theme.
+    'deparr/tairiki.nvim',
+    lazy = true,
     config = function()
-      require('tokyonight').setup {
-        style = 'moon',
-        light_style = 'day',
-        transparent = false,
-        styles = {
-          comments = { italic = true },
-          keywords = { italic = true },
-        },
+      require('tairiki').setup {
+        -- 'tomorrow' mirrors the original Tomorrow Night (bg #1d1f21), matching ghostty
+        palette = 'tomorrow',
+        default_dark = 'tomorrow',
       }
     end,
   },
-  { -- Catppuccin theme
-    'catppuccin/nvim',
-    name = 'catppuccin',
-    priority = 1000,
-    config = function()
-      require('catppuccin').setup {
-        -- flavour = 'macchiato', -- lattee, frappe, macchiato, mocha
-        background = { light = 'latte', dark = 'macchiato' },
-        transparent_background = false,
-        show_end_of_buffer = false,
-        styles = {
-          comments = { 'italic' },
-          keywords = { 'italic' },
-        },
-      }
-      -- Set catppuccin as the default colorscheme
-      vim.cmd.colorscheme 'catppuccin'
-    end,
-  },
-
-  {
-    'webhooked/kanso.nvim',
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require('kanso').setup {
-        theme = 'zen', -- Load "zen" theme
-        background = { -- map the value of 'background' option to a theme
-          dark = 'zen', -- try "ink" !
-          light = 'pearl',
-        },
-      }
-    end,
-  },
-
   {
     'nvim-lualine/lualine.nvim',
     dependencies = { 'nvim-tree/nvim-web-devicons' },

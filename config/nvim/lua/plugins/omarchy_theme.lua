@@ -20,7 +20,7 @@ return {
   { 'omacom-io/lumon.nvim', lazy = true },
   {
     name = 'omarchy-theme-watcher',
-    dir = vim.fn.stdpath('config'),
+    dir = vim.fn.stdpath 'config',
     lazy = false,
     priority = 1001,
     config = function()

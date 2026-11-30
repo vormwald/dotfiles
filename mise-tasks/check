@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+#MISE description="Lint and validate the dotfiles for macOS and Omarchy (run before finishing any change)"
+#MISE tools={shellcheck="latest", stylua="latest"}
+#
+# Every step runs even if an earlier one fails; exits non-zero if any failed.
+# Steps whose tool isn't installed on this machine (zsh, ghostty, nvim) are skipped.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+root=$PWD
+
+failed=()
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+
+step() { # step NAME CMD... : run CMD, show its output only on failure
+  local name=$1; shift
+  if out=$("$@" 2>&1); then
+    printf '  \033[32m✓\033[0m %s\n' "$name"
+  else
+    printf '  \033[31m✗\033[0m %s\n' "$name"
+    printf '%s\n' "$out" | sed 's/^/      /'
+    failed+=("$name")
+  fi
+}
+skip() { printf '  \033[33m-\033[0m %s (skipped: %s)\n' "$1" "$2"; }
+
+echo "Shell"
+step "bash syntax: bashrc, aliases" bash -n bashrc aliases
+if command -v zsh >/dev/null; then
+  step "zsh syntax: zshrc, aliases" zsh -n zshrc aliases
+else
+  skip "zsh syntax" "zsh not installed"
+fi
+# Any finding fails. For intentional cases, add a `# shellcheck disable=SCxxxx` with a reason.
+step "shellcheck: bashrc, aliases" shellcheck --shell=bash --external-sources bashrc aliases
+
+echo "Git"
+step "gitconfig parses" git config --file gitconfig --list
+
+echo "mise"
+# Each OS's mappings against an empty home: sources exist and nothing conflicts.
+for os in macos linux; do
+  home="$scratch/home-$os"
+  mkdir -p "$home"
+  step "$os: dotfile mappings resolve on a fresh machine" \
+    env HOME="$home" MISE_AUTO_ENV=false MISE_TRUSTED_CONFIG_PATHS="$root" \
+    mise -E "$os" dot apply --dry-run
+  step "$os: tasks load" env MISE_AUTO_ENV=false mise -E "$os" tasks ls
+done
+step "this machine: dot apply --dry-run has no conflicts" mise dot apply --dry-run
+
+echo "Neovim"
+step "stylua formatting" stylua --check config/nvim
+if command -v nvim >/dev/null; then
+  # Start nvim from this checkout's config (not ~/.config) and fail on any error.
+  mkdir -p "$scratch/xdg" && ln -s "$root/config/nvim" "$scratch/xdg/nvim"
+  nvim_starts() {
+    local out
+    out=$(XDG_CONFIG_HOME="$scratch/xdg" nvim --headless \
+      +'lua vim.defer_fn(function() vim.cmd "qa!" end, 1500)' 2>&1)
+    if grep -qiE 'error|unable to|not installed|incomplete' <<<"$out"; then
+      printf '%s\n' "$out"
+      return 1
+    fi
+  }
+  step "starts without errors (installs missing plugins)" nvim_starts
+else
+  skip "nvim startup" "nvim not installed"
+fi
+
+echo "Ghostty"
+ghostty=$(command -v ghostty || true)
+for app in /Applications ~/Applications; do
+  [[ -z $ghostty && -x $app/Ghostty.app/Contents/MacOS/ghostty ]] && ghostty=$app/Ghostty.app/Contents/MacOS/ghostty
+done
+if [[ -n $ghostty ]]; then
+  step "config is valid" "$ghostty" +validate-config --config-file=config/ghostty/config
+else
+  skip "config validation" "ghostty not installed"
+fi
+
+echo
+if ((${#failed[@]})); then
+  printf '\033[31m%d check(s) failed:\033[0m %s\n' "${#failed[@]}" "$(IFS=,; echo "${failed[*]}")"
+  exit 1
+fi
+printf '\033[32mAll checks passed.\033[0m\n'

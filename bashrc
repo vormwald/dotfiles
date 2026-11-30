@@ -6,6 +6,7 @@
 # Omarchy's defaults: aliases, functions, and init for mise, starship, zoxide, and fzf.
 # Don't edit those files directly; override them below.
 if [[ -f ~/.local/share/omarchy/default/bash/rc ]]; then
+  # shellcheck source=/dev/null # provided by Omarchy
   source ~/.local/share/omarchy/default/bash/rc
 else
   # Not on Omarchy: do the init it would have done.
@@ -32,7 +33,9 @@ bind '"\e[B": history-search-forward'
 export PATH="$HOME/bin:$HOME/.bin:$HOME/.local/bin:$PATH"
 
 # aliases (shared with zsh)
+# shellcheck source=aliases
 [[ -f ~/.aliases ]] && source ~/.aliases
 
 # Local, machine-specific overrides (not tracked in dotfiles)
+# shellcheck source=/dev/null # optional, machine-specific
 [[ -f ~/.bashrc.local ]] && source ~/.bashrc.local

@@ -63,6 +63,9 @@ mise -C ~/.dotfiles dot apply --dry-run
 mise -C ~/.dotfiles dot apply
 ```
 
+Run `mise run check` before committing. It lints the shell, Git, Neovim and
+Ghostty configs and checks the dotfile mappings for both OSes.
+
 On macOS, run `mise -C ~/.dotfiles run brew` after changing `Brewfile`.
 Run `mise install` after changing tool versions in `config/mise/config.toml`.
 Use `mise use -g TOOL@VERSION` to update a global tool through its linked config.

@@ -1,8 +1,8 @@
 local M = {}
 
 local uv = vim.uv or vim.loop
-local omarchy_theme = vim.fn.expand('~/.config/omarchy/current/theme/neovim.lua')
-local fallback_theme = vim.fn.stdpath('config') .. '/lua/config/theme_fallback.lua'
+local omarchy_theme = vim.fn.expand '~/.config/omarchy/current/theme/neovim.lua'
+local fallback_theme = vim.fn.stdpath 'config' .. '/lua/config/theme_fallback.lua'
 
 local function theme_path()
   if vim.fn.filereadable(omarchy_theme) == 1 then
@@ -16,7 +16,7 @@ function M.current()
   local ok, theme = pcall(dofile, theme_path())
   if not ok or type(theme) ~= 'table' then
     vim.notify('Unable to load Neovim theme configuration', vim.log.levels.WARN)
-    return require('config.theme_fallback')
+    return require 'config.theme_fallback'
   end
 
   if theme.colorscheme then
@@ -35,7 +35,7 @@ function M.current()
 
   if not selected.colorscheme or not selected.plugin then
     vim.notify('Omarchy Neovim theme is incomplete; using fallback', vim.log.levels.WARN)
-    return require('config.theme_fallback')
+    return require 'config.theme_fallback'
   end
 
   return selected

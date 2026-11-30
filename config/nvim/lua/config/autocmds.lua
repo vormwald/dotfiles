@@ -68,19 +68,21 @@ if vim.env.HERDR_NVIM_HOST == 'app' then
     callback = function()
       local ok, app = pcall(require, 'herdr-nvim.app')
       if ok then
-        app.explore_on_ui = function() return 1 end
+        app.explore_on_ui = function()
+          return 1
+        end
       end
     end,
   })
 end
 
 -- Enable 'wrap' for markdown files
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "markdown",
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'markdown',
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.linebreak = true -- wrap at word boundaries
-    vim.opt_local.spell = true   -- enable spellcheck
+    vim.opt_local.spell = true -- enable spellcheck
     vim.opt_local.foldenable = false
   end,
 })
@@ -119,6 +121,6 @@ vim.api.nvim_create_autocmd('TermOpen', {
     -- Start in insert mode with numbers disabled
     vim.wo.number = false
     vim.wo.relativenumber = false
-    vim.cmd('startinsert')
+    vim.cmd 'startinsert'
   end,
 })
